@@ -102,3 +102,7 @@ button {
 .link:hover{
   color:var(--accent-color-darker);
 }
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+}

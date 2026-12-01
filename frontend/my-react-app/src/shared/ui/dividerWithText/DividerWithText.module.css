@@ -1,0 +1,18 @@
+.wrapper{
+    display:flex;
+    gap:var(--gap-16px);
+    width:100%;
+    align-items: center;
+}
+.divider{
+    background-color: var(--border-color);
+    height: 1px;
+    width:100%;
+}
+.text{
+    color:var(--text-color);
+    font-size: var(--font-size-12);
+        white-space: nowrap;
+        
+
+}

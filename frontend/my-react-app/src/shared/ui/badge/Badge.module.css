@@ -1,0 +1,19 @@
+.badgeWrapper{
+    padding: var(--padding-8px) var(--padding-2px);
+    border-radius: var(--border-radius-9999);
+    width: fit-content;
+}
+.primary {
+    background-color: var(--badger-background);
+    color: var(--color-accent);
+}
+
+.positive {
+    background-color: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.neutral {
+    background-color: var(--color-neutral-badge);
+    color: var(--text-color);
+}

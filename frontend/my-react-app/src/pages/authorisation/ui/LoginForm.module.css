@@ -1,0 +1,9 @@
+.formWrapper{
+    display:grid;
+    gap:var(--gap-16px);
+}
+.googleIcon{
+    width:var(--width-16px);
+    height:var(--height-16px);
+    object-fit: contain;
+}

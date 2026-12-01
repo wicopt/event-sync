@@ -1,0 +1,42 @@
+.pageWrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+.promo {
+  display: none;
+}
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-25px);
+  padding: clamp(24px, 4vw, 64px) clamp(16px, 12vw, 175px);
+}
+.welcomeTextWrapper {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .pageWrapper {
+    grid-template-columns: 45% 1fr;
+  }
+  .promo {
+    display: block;
+  }
+  .formContainer {
+    background-color: var(--background-layout);
+  }
+  .welcomeTextWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-25px);
+  }
+  .welcomeTextInfo{
+    font-size: var(--font-size-14);
+    color: var(--text-color);
+  }
+  .welcomeText {
+    font-size: var(--font-size-24);
+    font-weight: bold;
+    color: var(--text-color-main);
+  }
+}

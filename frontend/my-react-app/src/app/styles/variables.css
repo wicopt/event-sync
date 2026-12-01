@@ -3,7 +3,7 @@
   --color-accent-hover: #2e1cbe;
   --color-accent-active: #301dbe;
   --button-primary-text-color: #fff;
-  --button-secondary-background-color: #f8f9ff;
+  --button-secondary-background-color: #fff;
   --button-secondary-background-color-hover: #dee2f7;
   --button-secondary-background-color-active: #ccd1ec;
   --button-danger-background-color: #fff1ed;
@@ -12,14 +12,57 @@
   --text-color-danger: #ba1a1a;
   --border-color: #c7c4d9;
   --text-color: #464556;
+  --text-color-light: #fff;
   --important-text-color: #0b1c30;
   --background-layout-registration: #fff;
   --background-layout: #f8f9ff;
   --background-for-elements: #e3dfff;
   --background-for-main-elements: #e5eeff;
-  --corner-radius-8px: 8px;
   --input-background-color: #fff;
+  --badger-background: #eef0ff;
+  --color-success-light: #d1fae5;
+  --color-success: #065f46;
+  --color-neutral-badge: #f1f5f9;
+  --text-color-main:#0B1C30;
+
+  --border-radius-9999: 9999px;
+  --border-radius-12px: 12px;
+  --corner-radius-8px: 8px;
+  --border-radius-4px: 4px;
 
   --font-size-14-18: clamp(0.875em, calc(0.804em + 0.357vw), 1.125em);
+  --font-size-40: 40px;
+  --font-size-24: 24px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
   --font-size-12: clamp(0.75em, calc(0.696em + 0.178vw), 0.875em);
+  --font-size-11: 11px;
+
+  --font-weight-lighter: lighter;
+
+  --padding-input-vertical: 0.9em;
+  --padding-input-horizontal: 0;
+  --padding-50: 50px;
+  --padding-40: 40px;
+  --padding-16px: 16px;
+  --padding-8px: 8px;
+  --padding-6px: 6px;
+  --padding-4px: 4px;
+  --padding-2px: 2px;
+
+  --margin-40px: 2.5rem;
+  --margin-25px: 1.5625rem;
+
+  --width-16px: 1rem;
+  --height-16px: 1rem;
+
+  --gap-160px: 10rem;
+  --gap-135px: 8.4rem;
+  --gap-60px: 4rem;
+  --gap-40px: 2.5rem;
+  --gap-25px: 1.5625rem;
+  --gap-16px: 16px;
+  --gap-12px: 0.75rem;
+  --gap-8px: 0.5rem;
+  --gap-4px: 4px;
 }

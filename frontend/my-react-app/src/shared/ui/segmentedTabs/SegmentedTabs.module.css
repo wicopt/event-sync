@@ -1,0 +1,32 @@
+.segmentedTabs {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-12px);
+  background-color: var(--background-for-main-elements);
+  padding: var(--padding-4px);
+  gap:var(--gap-4px);
+}
+.tab {
+  flex: 1;
+  padding: 11px 0px;
+  text-align: center;
+  cursor: pointer;
+  font-size: var(--font-size-14-18);
+  background-color: transparent;
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+  font-size: var(--font-size-14-18);
+  font-weight: bold;
+  border-radius: var(--corner-radius-8px);
+}
+.tab:hover {
+  color: var(--color-accent);
+}
+.tab:is(:active, :focus) {
+  background-color: var(--input-background-color);
+}
+.tab.active {
+  background-color: var(--input-background-color);
+  color: var(--color-accent);
+}
+

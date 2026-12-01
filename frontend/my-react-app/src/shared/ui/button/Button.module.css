@@ -1,11 +1,15 @@
 .button {
-  padding: 0.9em 0em;
+  padding: var(--padding-input-vertical) var(--padding-input-horizontal);
   width: 100%;
   text-align: center;
   border: none;
   border-radius: var(--corner-radius-8px);
   text-decoration: none;
   font-size: var(--font-size-14-18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-4px);
 }
 .primary {
   background-color: var(--color-accent);
@@ -14,17 +18,16 @@
 .primary:hover {
   background-color: var(--color-accent-hover);
 }
-.primary:is(:active, :focus)  {
+.primary:is(:active, :focus) {
   background-color: var(--color-accent-active);
 }
-.secondary{
+.secondary {
   border: 1px solid var(--border-color);
   background-color: var(--button-secondary-background-color);
   color: var(--text-color);
 }
-.secondary:hover{
+.secondary:hover {
   background-color: var(--button-secondary-background-color-hover);
-
 }
 .secondary:is(:focus, :active) {
   background-color: var(--button-secondary-background-color-active);
@@ -34,7 +37,7 @@
   background-color: var(--button-danger-background-color);
   color: var(--text-color-danger);
 }
-.danger:hover{
+.danger:hover {
   background-color: var(--button-danger-background-color-hover);
 }
 .danger:is(:focus, :active) {
