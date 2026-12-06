@@ -23,9 +23,10 @@
   --color-success-light: #d1fae5;
   --color-success: #065f46;
   --color-neutral-badge: #f1f5f9;
-  --text-color-main:#0B1C30;
+  --text-color-main: #0b1c30;
 
   --border-radius-9999: 9999px;
+  --border-radius-16px: 16px;
   --border-radius-12px: 12px;
   --corner-radius-8px: 8px;
   --border-radius-4px: 4px;
@@ -40,11 +41,12 @@
 
   --font-weight-lighter: lighter;
 
-  --padding-input-vertical: 0.9em;
+  --padding-input-vertical: 0.8em;
   --padding-input-horizontal: 0;
   --padding-50: 50px;
   --padding-40: 40px;
   --padding-16px: 16px;
+  --padding-12px: 12px;
   --padding-8px: 8px;
   --padding-6px: 6px;
   --padding-4px: 4px;
@@ -52,8 +54,10 @@
 
   --margin-40px: 2.5rem;
   --margin-25px: 1.5625rem;
+  --margin-4px: 4px;
 
   --width-16px: 1rem;
+  --height-40px: 2.5rem;
   --height-16px: 1rem;
 
   --gap-160px: 10rem;

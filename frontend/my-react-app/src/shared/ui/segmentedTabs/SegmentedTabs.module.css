@@ -8,10 +8,10 @@
 }
 .tab {
   flex: 1;
-  padding: 11px 0px;
+  padding:  var(--padding-8px) 0;
   text-align: center;
   cursor: pointer;
-  font-size: var(--font-size-14-18);
+  font-size: var(--font-size-14);
   background-color: transparent;
   color: var(--text-color);
   transition: background-color 0.3s, color 0.3s;

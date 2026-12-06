@@ -1,4 +1,5 @@
 import styles from "./Input.module.css";
+import { forwardRef } from "react";
 import { useId } from "react";
 
 export const Input = ({
@@ -7,10 +8,9 @@ export const Input = ({
   label,
   icon,
   id,
-  ref,
   error,
   ...props
-}) => {
+}, ref) => {
   const autoId = useId();
   const inputId = id ?? autoId;
   const errorId = error ? `${inputId}-error` : undefined;
@@ -32,7 +32,7 @@ export const Input = ({
         }
       >
         {icon && <div className={styles.icon}>{icon}</div>}
-        <input id={inputId} className={`${styles.input} `} aria-invalid={error ? true : undefined} aria-describedby={errorId}  {...props} />
+        <input id={inputId} className={`${styles.input} `} aria-invalid={error ? true : undefined} aria-describedby={errorId} ref={ref} {...props} />
       </div>
       {error && (
         <span id={errorId} role="alert" className={styles.errorText}>

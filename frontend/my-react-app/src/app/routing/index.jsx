@@ -1,13 +1,21 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthPage } from "@/pages/authorisation/ui/AuthPage";
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { AuthPage } from "@/pages/authorisation";
+import { GuestOnly, RequireAuth } from "./guards";
+import { EventsPage } from "@/pages/events";
 
-export const Routing = () => {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/auth" element={<AuthPage/>} />
-            </Routes>
-        </BrowserRouter>
-    );
-}
-export default Routing;
+export const router = createBrowserRouter([
+  {
+    element: <GuestOnly />,
+    children: [{ path: "/auth", element: <AuthPage /> }],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      { path: "/", element: <Navigate to="/events" replace /> },
+     { path: "/events", element: <EventsPage /> },
+      // { path: "/friends", element: <FriendsPage /> },
+      // { path: "/profile", element: <ProfilePage /> },
+    ],
+  },
+  { path: "*", element: <Navigate to="/" replace /> },
+]);

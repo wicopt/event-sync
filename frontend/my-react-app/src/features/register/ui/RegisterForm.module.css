@@ -1,0 +1,4 @@
+.formWrapper{
+    display:grid;
+    gap:var(--gap-16px);
+}
