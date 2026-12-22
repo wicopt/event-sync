@@ -67,7 +67,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ErrorCode code = switch (constraint == null ? "" : constraint) {
             case "users_username_unique"   -> ErrorCode.USERNAME_TAKEN;
             case "users_email_unique"      -> ErrorCode.EMAIL_TAKEN;
-            case "friendships_pair_unique" -> ErrorCode.FRIEND_REQUEST_EXISTS;
+            case "friendships_pair_unique" -> ErrorCode.FRIENDSHIP_EXISTS;
             default                        -> ErrorCode.CONFLICT;
         };
 

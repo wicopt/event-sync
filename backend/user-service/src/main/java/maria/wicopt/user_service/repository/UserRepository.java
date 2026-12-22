@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,6 +21,10 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Optional<User> findByEmail(String email);
 
+    Optional<User> findByGoogleSub(String googleSub);
+
+    // UserRepository
+    List<User> findTop20ByUsernameContainingIgnoreCase(String query);
     // Обновляем last_seen_at не чаще раза в минуту, не загружая сущность
     @Modifying
     @Query("""

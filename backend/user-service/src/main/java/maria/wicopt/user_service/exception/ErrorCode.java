@@ -11,9 +11,10 @@ public enum ErrorCode {
     // 400
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "Validation failed"),
     MALFORMED_REQUEST(HttpStatus.BAD_REQUEST, "Malformed request"),
-    CANNOT_FRIEND_SELF(HttpStatus.BAD_REQUEST, "Cannot send a friend request to yourself"),
+    FRIENDSHIP_WITH_SELF(HttpStatus.BAD_REQUEST, "Cannot send a friend request to yourself"),
 
     // 401 / 403
+    INVALID_GOOGLE_TOKEN(HttpStatus.UNAUTHORIZED, "Invalid google token"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Authentication required"),
     INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "Invalid username or password"),
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token"),
@@ -21,12 +22,12 @@ public enum ErrorCode {
 
     // 404
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "User not found"),
-    FRIEND_REQUEST_NOT_FOUND(HttpStatus.NOT_FOUND, "Friend request not found"),
+    FRIENDSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Friend request not found"),
 
     // 409
     USERNAME_TAKEN(HttpStatus.CONFLICT, "Username is already taken"),
     EMAIL_TAKEN(HttpStatus.CONFLICT, "Email is already registered"),
-    FRIEND_REQUEST_EXISTS(HttpStatus.CONFLICT, "Friendship or request already exists"),
+    FRIENDSHIP_EXISTS(HttpStatus.CONFLICT, "Friendship or request already exists"),
     CONFLICT(HttpStatus.CONFLICT, "Conflict"),
 
     // 500

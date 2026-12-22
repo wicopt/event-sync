@@ -2,9 +2,12 @@ package maria.wicopt.user_service.service;
 
 import lombok.RequiredArgsConstructor;
 import maria.wicopt.user_service.entity.RefreshToken;
+import maria.wicopt.user_service.exception.ApiException;
+import maria.wicopt.user_service.exception.ErrorCode;
 import maria.wicopt.user_service.repository.RefreshTokenRepository;
 import maria.wicopt.user_service.security.JwtProperties;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -22,12 +25,26 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository repository;
     private final JwtProperties props;
-
-    /** Новая сессия: новый family_id. Возвращает сырой токен (в базе лежит только хэш). */
+    public record Rotation(UUID userId, String refreshToken) {}
     public String issueForNewSession(UUID userId) {
         return issue(userId, UUID.randomUUID());
     }
 
+    @Transactional(noRollbackFor = ApiException.class)
+    public Rotation rotate(String rawToken) {
+        Instant now = Instant.now();
+        RefreshToken token = repository.findById(hash(rawToken))
+                .orElseThrow(() -> new ApiException(ErrorCode.INVALID_REFRESH_TOKEN));
+
+        if (!token.getExpiresAt().isAfter(now)) {
+            throw new ApiException(ErrorCode.INVALID_REFRESH_TOKEN);
+        }
+        if (repository.revoke(token.getTokenHash(), now) == 0) {
+            repository.revokeFamily(token.getFamilyId(), now);
+            throw new ApiException(ErrorCode.INVALID_REFRESH_TOKEN);
+        }
+        return new Rotation(token.getUserId(), issue(token.getUserId(), token.getFamilyId()));
+    }
     String issue(UUID userId, UUID familyId) {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);

@@ -1,13 +1,16 @@
 package maria.wicopt.user_service.service;
 
 import lombok.RequiredArgsConstructor;
+import maria.wicopt.user_service.dto.response.PublicUserResponse;
 import maria.wicopt.user_service.dto.response.UserResponse;
+import maria.wicopt.user_service.entity.User;
 import maria.wicopt.user_service.exception.ApiException;
 import maria.wicopt.user_service.exception.ErrorCode;
 import maria.wicopt.user_service.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -29,4 +32,17 @@ public class UserService {
                 .map(UserResponse::from)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
     }
+    public PublicUserResponse getByUsername(String username){
+        return userRepository.findByUsernameIgnoreCase(username)
+                .map(PublicUserResponse::from)
+                .orElseThrow(()-> new ApiException(ErrorCode.USER_NOT_FOUND));
+    }
+    public List<PublicUserResponse> search(String username){
+         return userRepository.findTop20ByUsernameContainingIgnoreCase(username)
+                .stream()
+                .map(u -> new PublicUserResponse(
+                        u.getId(), u.getUsername(), u.getFirstName(), u.getLastName()))
+                .toList();
+    }
+    
 }

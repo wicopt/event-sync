@@ -1,3 +1,5 @@
+u:
+	docker compose up
 up:
 	docker compose up --build 
 db:

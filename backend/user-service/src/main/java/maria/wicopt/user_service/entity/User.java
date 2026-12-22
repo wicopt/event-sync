@@ -37,8 +37,11 @@ public class User {
     @Column(length = 255)
     private String avatar;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password_hash")
     private String passwordHash;
+
+    @Column(name = "google_sub")
+    private String googleSub;
 
     @Column(name = "last_seen_at")
     private Instant lastSeenAt;
