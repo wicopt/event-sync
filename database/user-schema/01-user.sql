@@ -5,7 +5,7 @@ CREATE TABLE users (
     last_name     VARCHAR(100),
     email         VARCHAR(100) NOT NULL,
     avatar        VARCHAR(255),
-    google_sub    VARCHAR(255) UNIQUE
+    google_sub    VARCHAR(255) UNIQUE,
     password_hash VARCHAR(255),
     last_seen_at  TIMESTAMPTZ,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
